@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global styles can go below Tailwind directives */
+
+/* Basic resets and font application */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* Default sans-serif font for the body */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: theme('colors.dark-neutral'); /* Use Tailwind color */
+  background-color: theme('colors.light-neutral'); /* Use Tailwind color */
+}
+
+/* Ensure full viewport height for root element */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* Allows content to stack if needed */
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif; /* Default serif font for headings */
+}
+
+/* Custom styles for react-datepicker to blend with Tailwind */
+.react-datepicker__header {
+  background-color: theme('colors.gold-accent');
+  color: white;
+  border-bottom: none;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header {
+  color: white;
+  font-weight: bold;
+}
+
+.react-datepicker__navigation--previous,
+.react-datepicker__navigation--next {
+  color: white;
+}
+
+.react-datepicker__day-name {
+  color: white;
+  font-weight: 500;
+}
+
+.react-datepicker__day,
+.react-datepicker__time-name {
+  color: theme('colors.dark-neutral');
+  transition: background-color 0.2s;
+}
+
+.react-datepicker__day--weekend {
+  color: theme('colors.deep-rose');
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--in-range {
+  background-color: theme('colors.deep-rose');
+  color: white;
+  border-radius: 0.375rem; /* rounded-md */
+}
+
+.react-datepicker__day--hover,
+.react-datepicker__day:hover {
+  background-color: theme('colors.gold-accent');
+  color: white;
+  border-radius: 0.375rem; /* rounded-md */
+}
+
+.react-datepicker__day--today {
+  font-weight: bold;
+  background-color: theme('colors.light-neutral');
+  color: theme('colors.gold-accent');
+  border-radius: 0.375rem;
+}
+
+.react-datepicker {
+  border: none;
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+  font-family: 'Inter', sans-serif;
+}
+
+.react-datepicker-popper {
+  z-index: 9999; /* Ensure datepicker is above other elements */
+}
+
+/* Style for the select dropdown arrow */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.5H18.9c-5%200-9.2%202-12.2%206.5-3%204.5-3.6%2010.1-1.6%2015.6l133.3%20166.4c1.8%202.6%204.1%204.6%206.5%206s5.2%202.8%208.2%202.8%206.1-1%208.2-2.8l133.3-166.4c2.5-5.5%201.9-11.1-1.6-15.6z%22/%3E%3C/svg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.8rem 0.8rem;
+}
